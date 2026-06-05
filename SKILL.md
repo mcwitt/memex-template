@@ -77,6 +77,8 @@ For non-textual captures (photos, sketches, voice memos, PDFs), see [media-files
 
 When the user asks a question, synthesize an answer over topics and sources together, citing each.
 
+To locate relevant notes, prefer semantic search with `qmd` when it's available — see [qmd.md](qmd.md). Fall back to `rg`/grep over `notes/` otherwise.
+
 ## Formatting
 
 Notes are formatted as follows. There are three required elements:
@@ -158,3 +160,5 @@ The Memex is a multi-writer wiki synced across machines and agents; furthermore,
 
 - **At the start of any Memex turn**, run `git pull --rebase --autostash` from the corpus root.
 - **Immediately before any write**, pull again to minimize the rebase window.
+
+If using `qmd` for search, refresh its index after pulling and after writes so it doesn't go stale — see [qmd.md](qmd.md).
